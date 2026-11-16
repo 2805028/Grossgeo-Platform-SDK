@@ -27,7 +27,7 @@
 
 | Компонент | Подробности |
 |-----------|-------------|
-| **GrossGeo User Panel** | Установлен и запущен. [Скачать](https://grossgeo.ru/download) |
+| **GrossGeo User Panel** | Установлен и запущен. [Скачать](https://grossgeotech.ru/download) |
 | **AutoCAD 2019–2024** | .NET Framework 4.8 |
 | **AutoCAD 2025–2026** | .NET 8.0 |
 
@@ -70,7 +70,7 @@
 
 ### 1. Получите Product Key
 
-Зарегистрируйтесь на [grossgeo.ru/developer](https://grossgeo.ru/developer), создайте продукт и получите ключ формата `GG-XXXX-XXXX-XXXX-XXXX`.
+Установите Developer Panel ([grossgeotech.ru/download](https://grossgeotech.ru/download)), войдите учётной записью разработчика, создайте продукт и получите ключ формата `GG-XXXX-XXXX-XXXX-XXXX`.
 
 ### 2. Инициализация
 
@@ -497,7 +497,7 @@ await GrossGeoLicense.OpenProductPageAsync("purchase");    // сразу на б
 
 > **Версия User Panel.** Открытие карточки без диалога и секции `purchase`/`reviews` работают с User Panel новее 1.0.2643 (`LGC-1425`). На более старых панелях `OpenProductPageAsync()` показывает диалог старта пробного периода, а секции игнорируются — ответ панели SDK не читает, ошибка продукту не возвращается.
 
-Эквивалент через `grossgeo://` URI-протокол (например для кнопок вне AutoCAD-контекста) описан в руководстве по deep-link'ам — оно выдаётся вместе с доступом в [Developer Portal](https://grossgeo.ru/developer).
+Эквивалент через `grossgeo://` URI-протокол (например для кнопок вне AutoCAD-контекста) описан в руководстве по deep-link'ам — файл `grossgeo-sdk-deeplinks-guide.md` в документации этого репозитория.
 
 ---
 
@@ -1098,7 +1098,7 @@ FeatureGuard.OrThrow("export", () => DoExport());
 ## Поддержка
 
 - Документация: [Grossgeo-Platform-SDK](https://github.com/2805028/Grossgeo-Platform-SDK)
-- Developer Portal: [grossgeo.ru/developer](https://grossgeo.ru/developer)
+- Developer Panel: [grossgeotech.ru/download](https://grossgeotech.ru/download)
 - Вопросы: [GitHub Issues](https://github.com/2805028/Grossgeo-Platform-SDK/issues)
 
 ---

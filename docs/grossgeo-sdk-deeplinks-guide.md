@@ -98,7 +98,7 @@ public static class GrossGeoPages
         {
             // Схема не зарегистрирована — User Panel не установлен.
             // Предложите пользователю установить его:
-            // https://grossgeo.com/download/user-panel
+            // https://grossgeotech.ru/download
         }
     }
 }

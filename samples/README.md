@@ -27,7 +27,7 @@
 
 ### 1. Получите ProductKey в Developer Portal
 
-1. Войдите в **Developer Portal** ([grossgeo.ru/developer](https://grossgeo.ru/developer)) под учётной записью разработчика.
+1. Войдите в **Developer Panel** ([скачать](https://grossgeotech.ru/download)) под учётной записью разработчика.
 2. Создайте продукт (или откройте существующий) и скопируйте его **ProductKey** (формат `GG-XXXX-XXXX-XXXX-XXXX`).
 3. Подставьте ключ в константу `ProductKey` соответствующего примера (в файле `Test*Plugin.cs`).
 
@@ -144,4 +144,4 @@ GrossGeoLicense.Shutdown(ProductKey);
 
 - [Корневой README SDK](../README.md) — полная документация по интеграции лицензирования
 - [CHANGELOG](../CHANGELOG.md) — история версий SDK
-- [Developer Portal](https://grossgeo.ru/developer)
+- [Developer Panel — скачать](https://grossgeotech.ru/download)
