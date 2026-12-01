@@ -39,7 +39,7 @@
 ## Установка
 
 ```xml
-<PackageReference Include="GrossGeo.SDK.Stub" Version="2.4.0" />
+<PackageReference Include="GrossGeo.SDK.Stub" Version="2.4.1" />
 ```
 
 > Версия закрепляется точно, а не диапазоном. `2.*` разрешается в любую версию ветки 2 —

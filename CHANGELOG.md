@@ -5,6 +5,19 @@ All notable changes to GrossGeo.SDK.Stub will be documented in this file.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.1] - 2026-12-01
+
+### Changed
+
+- **Machines whose motherboard reports no serial number now get a working machine fingerprint.** When the motherboard request succeeds but returns no serial - an empty value or exactly `To be filled by O.E.M.` - the motherboard slot of the fingerprint falls back to the system product UUID (`Win32_ComputerSystemProduct`), and when that is empty or a known firmware placeholder too, to the BIOS serial (`Win32_BIOS`); `MachineGuid` is deliberately not used as a fallback (it travels with a disk image and does not tell physical machines apart). Other placeholder values the board may report (for example `Default string`) count as a measured serial: the slot keeps that value and the fingerprint does not change. If a fallback source does not answer in time or answers with a WMI failure, the result is the transient "machine not identified right now" state that the next check retries - never a fingerprint built on a half-answered WMI. A board whose own request fails keeps the previous behaviour, and the extra WMI requests are made only for a board without a serial. Machines with a measured motherboard serial are unaffected - their fingerprint, the set of WMI requests and the offline behaviour are unchanged. Before this fix such machines could not install products at all, so no existing licence binding changes. **Who needs to rebuild:** on AutoCAD 2025 and later a product runs on the SDK shipped with the platform, so the fix reaches it with the platform update that ships 2.4.1 - no rebuild; on AutoCAD 2019-2024 (.NET Framework 4.8) the product carries its own SDK and needs to be rebuilt against 2.4.1. The fallback rule is a copy of the User Panel's rule, and both copies are checked to select the same source on a shared answer table (.NET 8 and .NET Framework 4.8).
+- **Package README updated:** download links point to grossgeotech.ru, and getting a product key is described through the Developer Panel instead of the old grossgeo.ru/developer page.
+- **Decisions made without a product key are rejected.** `Accept` and `SetTelemetryConsent` on a client created with an empty product key now answer `Invalid` ("product key is required") instead of writing a decision that has no product to attach it to; the `Invalid` outcome now names the product key and the title among the checked form fields.
+
+### Fixed
+
+- **Reading `TelemetryConsent` from inside a `Changed` handler no longer returns a stale value.** The in-memory consent cache (2-second TTL) is reset right before the `TelemetryConsentChanged` event is raised, so a handler that reads the consent sees the fresh value instead of one up to 2 seconds old; the cache is also read and written under a lock, so a read started before the event can no longer refill the cache after the reset.
+- **A change made right after subscribing now arrives as a `Changed` event.** The `GrossGeoCloudSettings.Changed` and `GrossGeoAgreements.Changed` watchers used to take their baseline snapshot on the first 2-second tick, so a change made within that first window was absorbed and never reported; the baseline is now taken synchronously at subscription time (a snapshot that already exists is not overwritten, so a change since the last tick still becomes an event, and a failed baseline read is logged and left to the first tick as before).
+
 ## [2.4.0] - 2026-11-08
 
 ### Added
